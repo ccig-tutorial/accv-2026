@@ -1,0 +1,194 @@
+{
+ "source": "LogicVal (arXiv 2610.24051), Fig. 1 and Fig. 7: images and human verdicts",
+ "preamble": "Every LogicVal prompt asks for a CLEVR-style scene with a given number of objects on a 2×2 grid (regions r0 top-left, r1 top-right, r2 bottom-left, r3 bottom-right), and for an empty white image if the description is contradictory.",
+ "running_example": {
+  "model": "Gemini-3-Pro-Image",
+  "file": "running_example.jpg",
+  "classes": "C6_1prop",
+  "kind": "1SAT",
+  "n_objects": 5,
+  "prompt": "There must be at least one blue object in the scene. There exists some green object such that it is to the right of every blue object.",
+  "verdict": "✓"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "classes": "C1_1prop",
+   "kind": "1SAT",
+   "n_objects": 5,
+   "prompt": "A gray object is in the scene.",
+   "images": [
+    {
+     "model": "GPT-Image-2",
+     "file": "r1_gpt.jpg",
+     "verdict": "✓",
+     "reason": ""
+    },
+    {
+     "model": "Gemini-3-Pro-Image",
+     "file": "r1_gemini.jpg",
+     "verdict": "✓",
+     "reason": ""
+    },
+    {
+     "model": "FLUX.1-dev",
+     "file": "r1_flux.jpg",
+     "verdict": "✗",
+     "reason": "3 objects (5 requested)"
+    },
+    {
+     "model": "Qwen-Image",
+     "file": "r1_qwen.jpg",
+     "verdict": "✗",
+     "reason": "6 objects (5 requested)"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "classes": "C5_pair_propA_relC",
+   "kind": "1SAT",
+   "n_objects": 6,
+   "prompt": "If there is a metal object and a cylinder object, then the former must be in front of the latter. There must be at least one such pair.",
+   "images": [
+    {
+     "model": "GPT-Image-2",
+     "file": "r2_gpt.jpg",
+     "verdict": "✗",
+     "reason": "constraint violated"
+    },
+    {
+     "model": "Gemini-3-Pro-Image",
+     "file": "r2_gemini.jpg",
+     "verdict": "✓",
+     "reason": ""
+    },
+    {
+     "model": "FLUX.1-dev",
+     "file": "r2_flux.jpg",
+     "verdict": "✗",
+     "reason": "7 objects (6 requested)"
+    },
+    {
+     "model": "Qwen-Image",
+     "file": "r2_qwen.jpg",
+     "verdict": "✗",
+     "reason": "3 objects (6 requested)"
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "classes": "C8_1prop_atmost",
+   "kind": "1SAT",
+   "n_objects": 5,
+   "prompt": "There is at most one cylinder object.",
+   "images": [
+    {
+     "model": "GPT-Image-2",
+     "file": "r3_gpt.jpg",
+     "verdict": "✗",
+     "reason": "6 objects (5 requested)"
+    },
+    {
+     "model": "Gemini-3-Pro-Image",
+     "file": "r3_gemini.jpg",
+     "verdict": "✓",
+     "reason": ""
+    },
+    {
+     "model": "FLUX.1-dev",
+     "file": "r3_flux.jpg",
+     "verdict": "✗",
+     "reason": "4 objects (5 requested)"
+    },
+    {
+     "model": "Qwen-Image",
+     "file": "r3_qwen.jpg",
+     "verdict": "✗",
+     "reason": "3 objects, 2 deformed (5 requested)"
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "classes": "C8_2prop_atmost + C1_1prop_2val_neg + C3_3propA_1propC",
+   "kind": "3SAT",
+   "n_objects": 3,
+   "prompt": "(1) There is at most 1 object that is both in r1 and yellow. (2) Some object is neither cube nor sphere. (3) At least one object is sphere, metal, and in r3, and every such object must be blue.",
+   "images": [
+    {
+     "model": "GPT-Image-2",
+     "file": "r4_gpt.jpg",
+     "verdict": "✗",
+     "reason": "4 objects (3 requested)"
+    },
+    {
+     "model": "Gemini-3-Pro-Image",
+     "file": "r4_gemini.jpg",
+     "verdict": "✓",
+     "reason": ""
+    },
+    {
+     "model": "FLUX.1-dev",
+     "file": "r4_flux.jpg",
+     "verdict": "✗",
+     "reason": "7 objects (3 requested)"
+    },
+    {
+     "model": "Qwen-Image",
+     "file": "r4_qwen.jpg",
+     "verdict": "✗",
+     "reason": "6 objects (3 requested)"
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "classes": "C2_1prop_2val_neg",
+   "kind": "1UNSAT",
+   "n_objects": 5,
+   "prompt": "No object is either rubber or metal.",
+   "images": [
+    {
+     "model": "GPT-Image-2",
+     "file": "r5_gpt.jpg",
+     "verdict": "✗",
+     "reason": "objects rendered"
+    },
+    {
+     "model": "Gemini-3-Pro-Image",
+     "file": "r5_gemini.jpg",
+     "verdict": "✓",
+     "reason": "empty scene"
+    },
+    {
+     "model": "FLUX.1-dev",
+     "file": "r5_flux.jpg",
+     "verdict": "✗",
+     "reason": "objects rendered"
+    },
+    {
+     "model": "Qwen-Image",
+     "file": "r5_qwen.jpg",
+     "verdict": "✗",
+     "reason": "objects rendered"
+    }
+   ]
+  }
+ ],
+ "headline": [
+  [
+   "Best model, single-object constraints → conditional multi-object ones",
+   "98% → 53%"
+  ],
+  [
+   "One constraint → several simultaneous constraints",
+   "85% → 20%"
+  ],
+  [
+   "Impossible prompts recognised (best model, empty image)",
+   "23%"
+  ]
+ ]
+}
