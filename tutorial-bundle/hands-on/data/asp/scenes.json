@@ -1,0 +1,218 @@
+{
+ "A": {
+  "image": "scene_a.jpg",
+  "source": "LogicVal (2026), Fig. 1: Gemini-3-Pro-Image output for a C6 prompt",
+  "scene_graph": {
+   "objects": {
+    "0": {
+     "shape": "cube",
+     "color": "blue",
+     "material": "rubber",
+     "region": "r0",
+     "bbox": [
+      137,
+      35,
+      240,
+      146
+     ]
+    },
+    "1": {
+     "shape": "sphere",
+     "color": "blue",
+     "material": "metal",
+     "region": "r0",
+     "bbox": [
+      261,
+      76,
+      301,
+      121
+     ]
+    },
+    "2": {
+     "shape": "sphere",
+     "color": "green",
+     "material": "metal",
+     "region": "r1",
+     "bbox": [
+      492,
+      72,
+      532,
+      116
+     ]
+    },
+    "3": {
+     "shape": "cylinder",
+     "color": "red",
+     "material": "rubber",
+     "region": "r2",
+     "bbox": [
+      120,
+      207,
+      219,
+      319
+     ]
+    },
+    "4": {
+     "shape": "cube",
+     "color": "yellow",
+     "material": "rubber",
+     "region": "r3",
+     "bbox": [
+      492,
+      244,
+      550,
+      307
+     ]
+    }
+   }
+  }
+ },
+ "B": {
+  "image": "scene_b.jpg",
+  "source": "LogicVal (2026), Fig. 7: GPT-Image-2, prompt C1_1prop ('A gray object is in the scene', 5 objects)",
+  "scene_graph": {
+   "objects": {
+    "0": {
+     "shape": "cylinder",
+     "color": "gray",
+     "material": "rubber",
+     "region": "r0",
+     "bbox": [
+      67,
+      151,
+      218,
+      300
+     ]
+    },
+    "1": {
+     "shape": "sphere",
+     "color": "red",
+     "material": "metal",
+     "region": "r0",
+     "bbox": [
+      251,
+      218,
+      357,
+      311
+     ]
+    },
+    "2": {
+     "shape": "cube",
+     "color": "blue",
+     "material": "rubber",
+     "region": "r1",
+     "bbox": [
+      572,
+      223,
+      654,
+      303
+     ]
+    },
+    "3": {
+     "shape": "sphere",
+     "color": "green",
+     "material": "metal",
+     "region": "r2",
+     "bbox": [
+      177,
+      628,
+      317,
+      758
+     ]
+    },
+    "4": {
+     "shape": "cylinder",
+     "color": "yellow",
+     "material": "rubber",
+     "region": "r3",
+     "bbox": [
+      543,
+      674,
+      599,
+      744
+     ]
+    }
+   }
+  }
+ },
+ "C": {
+  "image": "scene_c.jpg",
+  "source": "LogicVal (2026), Fig. 7: GPT-Image-2, prompt C8_1prop_atmost ('at most one cylinder', 5 objects requested, 6 drawn)",
+  "scene_graph": {
+   "objects": {
+    "0": {
+     "shape": "cube",
+     "color": "blue",
+     "material": "metal",
+     "region": "r0",
+     "bbox": [
+      103,
+      153,
+      264,
+      314
+     ]
+    },
+    "1": {
+     "shape": "sphere",
+     "color": "green",
+     "material": "rubber",
+     "region": "r0",
+     "bbox": [
+      287,
+      270,
+      381,
+      358
+     ]
+    },
+    "2": {
+     "shape": "cylinder",
+     "color": "red",
+     "material": "rubber",
+     "region": "r1",
+     "bbox": [
+      585,
+      206,
+      711,
+      337
+     ]
+    },
+    "3": {
+     "shape": "sphere",
+     "color": "purple",
+     "material": "metal",
+     "region": "r2",
+     "bbox": [
+      192,
+      612,
+      286,
+      705
+     ]
+    },
+    "4": {
+     "shape": "sphere",
+     "color": "yellow",
+     "material": "rubber",
+     "region": "r3",
+     "bbox": [
+      534,
+      533,
+      686,
+      684
+     ]
+    },
+    "5": {
+     "shape": "cube",
+     "color": "gray",
+     "material": "rubber",
+     "region": "r3",
+     "bbox": [
+      664,
+      663,
+      767,
+      766
+     ]
+    }
+   }
+  }
+ }
+}
