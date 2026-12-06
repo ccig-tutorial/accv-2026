@@ -123,7 +123,7 @@ def draw_model(scene: dict, ax=None, title: str | None = None):
         m_col = sum(1 for p in objs.values() if _COLUMN[p["region"]] == _COLUMN[o["region"]])
         m_row = sum(1 for p in objs.values() if _ROW[p["region"]] == _ROW[o["region"]])
         cx = ox + 0.18 + 0.64 * right_of[i] / max(m_col - 1, 1) if m_col > 1 else ox + 0.5
-        cy = oy + 0.28 + 0.5 * front_of[i] / max(m_row - 1, 1) if m_row > 1 else oy + 0.55
+        cy = oy + 0.26 + 0.42 * front_of[i] / max(m_row - 1, 1) if m_row > 1 else oy + 0.55
         c, s = COLORS.get(o.get("color"), "#999"), 0.1
         kw = dict(fc=c, ec="#222", lw=1.2)
         if o.get("shape") == "cube":

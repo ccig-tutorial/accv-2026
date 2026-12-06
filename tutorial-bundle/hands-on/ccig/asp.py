@@ -52,6 +52,7 @@ def satisfied(facts: str, rule) -> bool:
 
 # ── explanations ─────────────────────────────────────────────────────────────
 
+_COUNT = re.compile(r"#count\s*\{([^:}]*):([^}]*)\}")
 _VAR = re.compile(r"(?<![\w'])([A-Z][A-Za-z0-9_]*)")
 
 
@@ -84,7 +85,8 @@ def explain(facts: str, rule) -> list[dict]:
     Every integrity constraint ``:- body.`` becomes ``ccig_violated_k(Vars) :- body.``
     and every helper rule ``head :- body.`` also gets a ``ccig_why_k(Vars)`` twin,
     so one answer set lists each violation together with the variable bindings
-    that cause it.
+    that cause it. For a counting constraint (``#count{X : ...}``), the objects
+    that were counted are recorded too (``ccig_counted_k(X)``).
     """
     stmts, program, info = _statements(_text(rule)), [facts], {}
     for k, st in enumerate(stmts):
@@ -93,6 +95,10 @@ def explain(facts: str, rule) -> list[dict]:
             vs = _outer_vars(body)
             program.append(f"ccig_violated_{k}({', '.join(vs)}) :- {body}." if vs else f"ccig_violated_{k} :- {body}.")
             info[f"ccig_violated_{k}"] = ("violated", st, vs)
+            for j, (terms, elem_body) in enumerate(_COUNT.findall(body)):
+                tv = [t.strip() for t in terms.split(",") if t.strip()]
+                program.append(f"ccig_counted_{k}_{j}({', '.join(tv)}) :- {elem_body.strip()}.")
+                info[f"ccig_counted_{k}_{j}"] = (f"counted {k}", st, tv)
         else:
             program.append(st + ".")
             if ":-" in st:
@@ -166,5 +172,9 @@ def why(scene_graph: dict, rule) -> None:
     expl = explain(f, rule)
     for e in [e for e in expl if e["kind"] == "violated"]:
         print(f"✗ violated:  {e['statement']}" + (f"\n             for {show(e)}" if e["bindings"] else ""))
-    for e in [e for e in expl if e["kind"] != "violated" and e["bindings"]]:
+        counted = [c for c in expl if c["kind"].startswith("counted") and c["statement"] == e["statement"]]
+        if counted:
+            objs = [describe(scene_graph, o) for c in counted for o in c["bindings"].values()]
+            print(f"  counted {len(objs)}: " + "; ".join(objs))
+    for e in [e for e in expl if e["kind"].startswith("derived") and e["bindings"]]:
         print(f"  because {e['kind'][len('derived '):]} holds for {show(e)}")
