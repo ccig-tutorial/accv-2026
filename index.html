@@ -221,6 +221,12 @@
             width: 110px;
         }
 
+        .dur {
+            font-size: 12.5px;
+            font-weight: 400;
+            color: var(--ink-soft);
+        }
+
         tr.break td {
             background: var(--accent-tint);
             color: var(--accent-dark);
@@ -323,12 +329,12 @@
 </nav>
 
 <header class="hero">
-    <span class="kicker">Tutorial · ACCV 2026</a></span>
+    <span class="kicker">Tutorial · ACCV 2026</span>
     <h1>Constraint Consistent Image Generation:<br>From Soft Conditioning to Hard Constraints</h1>
 
     <p class="subtitle"> Tutorial at <a href="https://accv2026.org/">ACCV 2026, Japan</a>   </p>
 
-    <p class="meta">December 14, 2026 · Room 1008, Osaka International Convention Center</p>
+    <p class="meta">Monday, December 14, 2026 · 9:00 – 12:30 · Room: 1008, 10F, Osaka International Convention Center</p>
 </header>
 
 
@@ -412,7 +418,7 @@
 
 <section id="program">
     <h2>Program</h2>
-    <p class="program-note">Indicative half-day tutorial schedule.</p>
+    <p class="program-note">Monday, December 14, 2026 · 9:00 – 12:30 (3.5 hours)</p>
 
     <table>
         <thead>
@@ -423,105 +429,76 @@
         </thead>
         <tbody>
             <tr>
-                <td>15 minutes</td>
+                <td>9:00 – 9:15<br><span class="dur">15 min</span></td>
                 <td>
-                    <strong>CCIG Problem Specification and Motivation</strong>
+                    <strong>Introduction: CCIG Problem Specification and Motivation</strong>
                 </td>
             </tr>
 
             <tr>
-                <td>60 minutes</td>
+                <td>9:15 – 9:40<br><span class="dur">25 min</span></td>
                 <td>
-                    <strong>Foundations I: Constraint Representation and Reasoning</strong>
+                    <strong>Representing &amp; Using Constraints</strong>
                     <ul>
-                        <li>Constraint representation using text and images.</li>
                         <li>
-                            Constraint representation with logic: introduction to
-                            First-Order Logic (FOL), Answer Set Programming (ASP),
-                            and the complexity of constraints, including relational,
-                            counting, universal, existential, and conditional constraints.
+                            Constraint representation with logic: First-Order Logic (FOL),
+                            Answer Set Programming (ASP), and scene graphs.
                         </li>
-                        <li>Constraint representation with scene graphs.</li>
-                        <li>Introduction to the CLEVR dataset.</li>
                         <li>
-                            <strong>Hands-on:</strong>
-                            (1) Represent constraints for the CLEVR domain in ASP;
-                            (2) Given a CLEVR image, generate a scene graph using a
-                            combination of Grounded Segment Anything Model (GSAM)
-                            with attribute detection networks such as ResNet-34,
-                            or vision-language models such as Qwen2.5-VL.
+                            Kinds of constraints: relational, counting, universal,
+                            existential, and conditional.
+                        </li>
+                        <li>The CLEVR domain as a running example.</li>
+                    </ul>
+                </td>
+            </tr>
+
+            <tr>
+                <td>9:40 – 10:20<br><span class="dur">40 min</span></td>
+                <td>
+                    <strong>How Images Are Generated, and Where Logic Enters</strong>
+                    <ul>
+                        <li>Diffusion and transformer-based text-to-image models: the basics.</li>
+                        <li>
+                            Conditioning with text and images, and how far it enforces
+                            the constraints given as input.
                         </li>
                     </ul>
                 </td>
             </tr>
 
             <tr class="break">
-                <td>10 minutes</td>
-                <td><strong>Break</strong></td>
+                <td>10:20 – 11:20<br><span class="dur">60 min</span></td>
+                <td><strong>Coffee Break</strong></td>
             </tr>
 
             <tr>
-                <td>45 minutes</td>
+                <td>11:20 – 12:20<br><span class="dur">60 min</span></td>
                 <td>
-                    <strong>Foundations II: Introduction to Text to Image Generation Models</strong>
+                    <strong>Constraint-based Image Generation: Training Approaches</strong>
                     <ul>
-                        <li>Diffusion models and transformer-based models - basics.</li>
                         <li>
-                            <strong>Hands-on:</strong>
-                            Demonstrate how T2I models like Flux, QwenImage are fine-tuned to
-                            generate CLEVR-style images with constraints.
+                            Fine-tuning text-to-image models such as Flux and Qwen-Image
+                            to generate CLEVR-style images that satisfy constraints.
+                        </li>
+                        <li>
+                            Neuro-symbolic and constraint-aware image generation, with
+                            applications such as advanced virtual try-on systems.
+                        </li>
+                        <li>
+                            Evaluating constraint satisfaction beyond conventional
+                            perceptual quality metrics.
                         </li>
                     </ul>
                 </td>
             </tr>
 
-            <tr class="break">
-                <td>10 minutes</td>
-                <td><strong>Break</strong></td>
-            </tr>
-
             <tr>
-                <td>30 minutes</td>
+                <td>12:20 – 12:30<br><span class="dur">10 min</span></td>
                 <td>
-                    <strong>Foundations II (Contd.): Existing Conditional Image Generation Models</strong>
+                    <strong>Conclusion and Closing</strong>
                     <ul>
-                        <li>
-                            Existing conditional image generation models, including
-                            recent approaches in neuro-symbolic and constraint-aware
-                            image generation.
-                        </li>
-                        <li>
-                            Applications in shopping with GenAI: advanced virtual try-on systems
-                        </li>
-                        <li>
-                            Evaluation metrics for image generative models, with a
-                            focus on evaluating constraint satisfaction beyond
-                            conventional perceptual quality metrics.
-                        </li>
-                    </ul>
-                </td>
-            </tr>
-
-            <tr class="break">
-                <td>5 minutes</td>
-                <td><strong>Break</strong></td>
-            </tr>
-
-            <tr>
-                <td>30 minutes</td>
-                <td>
-                    <strong>Future Directions: Neuro-Symbolic Approaches to CCIG</strong>
-                    <ul>
-                        <li>
-                            Neuro-symbolic approaches to Constraint-Consistent
-                            Image Generation (CCIG): key components and challenges.
-                        </li>
-                        <li>Open research problems and promising future directions.</li>
-                        <li>
-                            Interesting applications of CCIG in healthcare and
-                            pedagogy.
-                        </li>
-                        <li>Conclusion and discussion.</li>
+                        <li>Open research problems and future directions.</li>
                     </ul>
                 </td>
             </tr>
@@ -543,10 +520,12 @@
 <section id="materials">
     <h2>Materials</h2>
 
-    <h3 style="font-size: 18px; margin: 0 0 8px;">Hands-on (60 minutes, after the talks)</h3>
+    <h3 style="font-size: 18px; margin: 0 0 8px;">Optional hands-on notebooks</h3>
     <p style="margin-top: 0;">
-        Each part opens in Google Colab in your browser, with your own Google account; nothing to install, no GPU needed.
-        One running example from LogicVal follows us through all parts.
+        The hands-on is optional: you can follow it during the tutorial or try it on your own afterwards.
+        Each notebook opens in Google Colab with your own Google account; nothing to install, no GPU needed.
+        The code and data are in the
+        <a href="https://github.com/ccig-tutorial/accv-2026/tree/main/tutorial-bundle/hands-on">tutorial repository</a>.
     </p>
 
     <table class="handson">
@@ -556,42 +535,27 @@
         <tbody>
             <tr>
                 <td>0</td>
-                <td>Setup: install clingo and test the solver <em>(please run before the tutorial)</em></td>
-                <td><span class="soon">coming soon</span></td>
+                <td><strong>Setup</strong> <em>(best run before the tutorial)</em>: installs the clingo solver and runs a few small tests to check that everything is ready.</td>
+                <td><a href="https://colab.research.google.com/github/ccig-tutorial/accv-2026/blob/main/tutorial-bundle/hands-on/notebooks/nb0_setup.ipynb" target="_blank">
+                    <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"></a></td>
             </tr>
             <tr>
                 <td>1</td>
-                <td>Spot the error: judge generated images</td>
+                <td><strong>Spot the error:</strong> judge images generated by current text-to-image models and compare your verdicts with human annotators.</td>
                 <td><a href="https://colab.research.google.com/github/ccig-tutorial/accv-2026/blob/main/tutorial-bundle/hands-on/notebooks/nb1_intro.ipynb" target="_blank">
                     <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"></a></td>
             </tr>
             <tr>
                 <td>2</td>
-                <td>Constraints in ASP: check, explain and construct scenes with clingo</td>
+                <td><strong>Constraints in ASP:</strong> write constraints in Answer Set Programming and use clingo to check, explain and construct scenes.</td>
                 <td><a href="https://colab.research.google.com/github/ccig-tutorial/accv-2026/blob/main/tutorial-bundle/hands-on/notebooks/nb2_asp.ipynb" target="_blank">
                     <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"></a></td>
-            </tr>
-            <tr>
-                <td>3</td>
-                <td>From noise to image, before and after fine-tuning</td>
-                <td><span class="soon">coming soon</span></td>
-            </tr>
-            <tr>
-                <td>4</td>
-                <td>Conditioning: text vs text + image</td>
-                <td><span class="soon">coming soon</span></td>
-            </tr>
-            <tr>
-                <td>5</td>
-                <td>Closing the loop: plan, generate, verify, explain</td>
-                <td><span class="soon">coming soon</span></td>
             </tr>
         </tbody>
     </table>
 
     <ul class="materials" style="margin-top: 18px;">
         <li><a href="https://github.com/ccig-tutorial/accv-2026/tree/main/tutorial-bundle/hands-on">Hands-on code and data</a></li>
-        <li><a href="https://github.com/ccig-tutorial/logicval">LogicVal code</a></li>
         <li>Slides <em>(coming soon)</em></li>
     </ul>
 </section>
@@ -603,6 +567,8 @@
         <p style="margin: 0;">
             For questions about the tutorial, please contact:
             <a href="mailto:savitha.sam-abraham@city.ac.uk">savitha.sam-abraham@city.ac.uk</a>
+            or
+            <a href="mailto:marjan.alirezaie@flybits.com">marjan.alirezaie@flybits.com</a>
         </p>
     </div>
 </section>
